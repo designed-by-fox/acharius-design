@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Fox logo options (preview only, /logo-options/)
+   Marks show their final state by default. `.is-play` on a stage (or on
+   .brand in the header) runs the intro. Nothing animates with reduced motion.
+   ========================================================================== */
+
+/* ---------- Page ---------- */
+.lo-head { padding-block: clamp(2.5rem, 6vw, 4.5rem) var(--s-6); }
+.lo-head .section-lede { max-width: 60ch; }
+.lo-reset { margin-top: var(--s-5); }
+.lo-group { padding-block: var(--s-6) var(--s-7); }
+.lo-group h2 { font-size: var(--fs-2xl); margin-bottom: var(--s-5); }
+.lo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16.5rem, 100%), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lt {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.logo-stage {
+  --logo-cut: var(--bg);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.logo-stage .lg { width: 44%; }
+.logo-stage .lg-wordmark { width: 58%; margin-bottom: 1.5rem; }
+.lt-num { position: absolute; top: 0.85rem; left: 1rem; color: var(--text-subtle); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.lt-small {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  --logo-cut: var(--bg);
+}
+.lt-small .lg { width: 32px; }
+.lt-small .lg + .lg { width: 20px; }
+.lt-small .lg-wordmark { width: 45px; }
+.lt-small .lg-wordmark + .lg-wordmark { width: 28px; }
+.lt-meta { display: flex; flex: 1; flex-direction: column; gap: var(--s-2); padding: var(--s-4) var(--s-5) var(--s-5); }
+.lt-meta h3 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; }
+.lt-meta p { color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.5; }
+.lt-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-3); }
+.lt-actions .btn { min-height: 40px; padding-inline: 0.9rem; font-size: var(--fs-sm); }
+.lt-actions [aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.brand-mark.lg { width: 34px; height: 34px; }
+.brand-mark.lg-wordmark { width: auto; height: 34px; }
+.brand.is-wide .brand-name { display: none; }
+
+/* ---------- Shared parts ---------- */
+.lg { display: block; height: auto; overflow: visible; }
+.lg .cut { fill: none; stroke: var(--logo-cut, var(--bg)); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.site-header .lg .cut { stroke: var(--bg); }
+
+/* 1 Chevron */
+.lg-chevron .c-out { fill: var(--accent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; }
+.lg-chevron .c-v { stroke-dasharray: 1; }
+
+/* 2 Origami */
+.lg-facets polygon { stroke-width: 0.6; stroke-linejoin: round; }
+.lg-facets .f1 { fill: #ff8a3d; stroke: #ff8a3d; }
+.lg-facets .f2 { fill: #ec6a21; stroke: #ec6a21; }
+.lg-facets .f3 { fill: #c9520f; stroke: #c9520f; }
+.lg-facets .f4 { fill: #ffa65e; stroke: #ffa65e; }
+.lg-facets .cr { fill: #ffe3c8; stroke: #ffe3c8; }
+.lg-facets .cr2 { fill: #f3c9a0; stroke: #f3c9a0; }
+.lg-facets .dk { fill: #2a1810; stroke: #2a1810; }
+
+/* 3 Monoline */
+.lg-monoline .m-line, .lg-monoline .m-v { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.lg-monoline .m-eye { fill: var(--accent); }
+
+/* 4 Badge */
+.lg-badge .b-disc { fill: var(--accent); }
+.lg-badge .b-ring { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; }
+
+/* 5 Sunset */
+.lg-gradient .g-sheen { fill: #fff; opacity: 0.55; }
+
+/* 6 App icon */
+.lg-appicon .a-tile, .lg-appicon .a-ears { fill: var(--accent); }
+.lg-appicon .a-txt { fill: var(--logo-cut, var(--bg)); font-family: var(--font-sans); font-size: 42px; font-weight: 700; letter-spacing: -0.04em; }
+
+/* 7 Wordmark */
+.lg-wordmark .w-l { fill: var(--text); font-family: var(--font-sans); font-size: 96px; font-weight: 700; letter-spacing: -0.04em; }
+.lg-wordmark .w-fox { fill: var(--accent); }
+.lg-wordmark .cut { stroke-width: 7; }
+
+/* 8 Mascot */
+.lg-mascot .fox-o { fill: #ff8a3d; }
+.lg-mascot .fox-c { fill: #fff3e4; }
+.lg-mascot .fox-k { fill: #2a1810; }
+.lg-mascot .fox-in { fill: #ffc9a3; }
+.lg-mascot .fox-shade { fill: rgb(150 40 0 / 0.14); }
+.lg-mascot .fox-blush { fill: #ff8f80; opacity: 0.5; }
+.lg-mascot .fox-glint { fill: #fff; }
+.lg-mascot .fox-mouth { fill: none; stroke: #2a1810; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lg-mascot .fox-shut, .lg-mascot .fox-happy, .lg-mascot .fox-shades { display: none; }
+.lg-mascot .fox-eye { transform-box: fill-box; transform-origin: center; }
+.lg-mascot .fox-ear--r { transform-box: fill-box; transform-origin: 25% 90%; }
+
+/* 9 Pixel */
+.lg-pixel .pO { fill: #ff8a3d; }
+.lg-pixel .pD { fill: #8a2f08; }
+.lg-pixel .pC { fill: #ffd9b5; }
+
+/* 10 Tail curl */
+.lg-tail .t-o, .lg-tail .t-head path:not(.cut) { fill: var(--accent); }
+.lg-tail .t-c { fill: #ffe3c8; }
+.lg-tail .t-tail { transform-box: view-box; transform-origin: 50px 52px; }
+
+/* 11 Liquid */
+.lg-liquid .l-body { fill: var(--accent); }
+.lg-liquid .l-shine { fill: #fff; opacity: .4; }
+
+/* 12 Blackletter */
+.lg-blackletter .k-frame { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; }
+.lg-blackletter .k-ear { fill: var(--accent); }
+.lg-blackletter .k-f { fill: var(--text); }
+
+/* 13 Crest */
+.lg-heraldic .h-shield { fill: color-mix(in srgb, var(--accent) 14%, transparent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.lg-heraldic .h-inner { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.6; }
+.lg-heraldic .h-fox path:not(.cut) { fill: var(--accent); }
+.lg-heraldic .h-fox .cut { stroke-width: 7; }
+.lg-heraldic .h-glint { fill: #fff; opacity: 0.4; }
+
+/* 14 Woodcut */
+.lg-woodcut .w-ink { fill: var(--accent); }
+.lg-woodcut .w-muzzle { fill: var(--logo-cut, var(--bg)); }
+.lg-woodcut .w-out { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
+.lg-woodcut .w-v { fill: none; stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.lg-woodcut .w-eye { fill: var(--accent); }
+.lg-woodcut .w-reveal { transform-box: fill-box; transform-origin: left center; }
+
+/* 15 Art Deco */
+.lg-deco .d-ray { stroke: var(--accent); stroke-width: 1.3; opacity: 0.55; stroke-dasharray: 1; }
+.lg-deco .d-o { fill: var(--logo-cut, var(--bg)); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.lg-deco .d-i { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.lg-deco .d-v { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+
+/* 16 Lancet */
+.lg-arch .ar-g0 { stop-color: var(--accent); stop-opacity: 0.45; }
+.lg-arch .ar-g1 { stop-color: var(--accent); stop-opacity: 0; }
+.lg-arch .ar-frame { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+.lg-arch .ar-inner { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.6; }
+.lg-arch .ar-rose { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.lg-arch .ar-fox path:not(.cut) { fill: var(--accent); }
+.lg-arch .ar-fox .cut { stroke-width: 8; }
+
+/* 17 Three shapes */
+.lg-shapes .s-ear { fill: var(--text); }
+.lg-shapes .s-face { fill: var(--accent); }
+.lg-shapes path { transform-box: fill-box; transform-origin: center; }
+
+/* 18 Halftone */
+.lg-halftone circle { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+
+/* 19 Constellation */
+.lg-constellation .cn-l { fill: none; stroke: var(--text); stroke-width: 1.1; opacity: 0.45; stroke-dasharray: 1; }
+.lg-constellation .cn-s { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+
+/* 20 Glitch */
+.lg-glitch .gl-main path:not(.cut) { fill: var(--accent); }
+.lg-glitch .gl-c path { fill: #22d3ee; }
+.lg-glitch .gl-m path { fill: #ff3d8a; }
+.lg-glitch .gl-c, .lg-glitch .gl-m { opacity: .85; mix-blend-mode: screen; }
+.lg-glitch .gl-c { transform: translate(-2.5px, 0); }
+.lg-glitch .gl-m { transform: translate(2.5px, 0); }
+:root[data-theme="light"] .lg-glitch .gl-c, :root[data-theme="light"] .lg-glitch .gl-m { mix-blend-mode: multiply; }
+
+/* ==========================================================================
+   Animations (motion allowed only)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  :root.js:not([data-motion="reduced"]) .logo-stage:not(.is-play) > .lg { opacity: 0; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-chevron .c-out { animation: lg-draw 800ms ease-in-out both, lg-fill 450ms ease 650ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-chevron .c-v { animation: lg-draw 420ms ease-out 1000ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-facets polygon { transform-box: fill-box; transform-origin: center; animation: lg-fold 600ms cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * 55ms) both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-monoline .m-line { animation: lg-draw 1400ms cubic-bezier(.6, 0, .3, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-monoline .m-v { animation: lg-draw 450ms ease-out 1300ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-monoline .m-eye { transform-box: fill-box; transform-origin: center; animation: lg-pop 400ms cubic-bezier(.3, 1.8, .5, 1) 1650ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-badge .b-disc { transform-box: view-box; transform-origin: 50px 50px; animation: lg-spin 900ms cubic-bezier(.3, 1.35, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-badge .b-ring { transform-box: view-box; transform-origin: 50px 50px; animation: lg-ring 900ms ease-out 650ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-gradient .g-body { transform-box: fill-box; transform-origin: center; animation: lg-pop 650ms cubic-bezier(.3, 1.4, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-gradient .g-v { animation: lg-fade 300ms ease 450ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-gradient .g-sheen { animation: lg-sheen 1100ms ease-in-out 600ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-appicon .a-tile { transform-box: fill-box; transform-origin: 50% 100%; animation: lg-drop 700ms cubic-bezier(.3, 1.2, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-appicon .a-ears { animation: lg-ears 500ms cubic-bezier(.3, 1.8, .5, 1) 550ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-appicon .a-txt { animation: lg-rise 450ms ease-out 800ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-wordmark .w-f { animation: lg-rise 500ms cubic-bezier(.3, 1.3, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-wordmark .w-x { animation: lg-rise 500ms cubic-bezier(.3, 1.3, .5, 1) 120ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-wordmark .w-head { transform-box: fill-box; transform-origin: center; animation: lg-tumble 750ms cubic-bezier(.3, 1.5, .5, 1) 300ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-mascot .mc { animation: lg-fade 1ms both; }
+  :root:not([data-motion="reduced"]) .is-play svg.lg-mascot { transform-origin: 50% 100%; animation: lg-bounce 700ms cubic-bezier(.3, 1.6, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-mascot .fox-eye { animation: lg-blink 4.8s ease-in-out 1.4s infinite; }
+  :root:not([data-motion="reduced"]) .is-play .lg-mascot .fox-ear--r { animation: lg-twitch 6.2s ease-in-out 2.2s infinite; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-pixel rect { animation: lg-pixel 240ms steps(2, end) calc(var(--i) * 45ms) both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-tail .t-tail { animation: lg-sweep 1000ms cubic-bezier(.2, .9, .3, 1.15) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-tail .t-head { transform-box: fill-box; transform-origin: 50% 100%; animation: lg-pop 550ms cubic-bezier(.3, 1.7, .5, 1) 650ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-liquid .l-v,
+  :root:not([data-motion="reduced"]) .is-play .lg-liquid .l-shine { animation: lg-fade 300ms ease 1000ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-blackletter .k-frame { animation: lg-draw 900ms ease-in-out both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-blackletter .k-f { animation: lg-ink 1100ms ease-out 300ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-blackletter .k-ear { transform-box: fill-box; transform-origin: 50% 100%; animation: lg-pop 450ms cubic-bezier(.3, 1.8, .5, 1) 1100ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play svg.lg-heraldic { animation: lg-flip 900ms cubic-bezier(.3, 1.3, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-heraldic .h-glint { animation: lg-sheen 900ms ease-in-out 800ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-woodcut .w-reveal { animation: lg-wipe 1300ms cubic-bezier(.6, 0, .3, 1) both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-deco .d-ray { animation: lg-draw 500ms ease-out calc(var(--i) * 60ms) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-deco .d-o { animation: lg-draw 900ms ease-in-out 200ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-deco .d-i { animation: lg-draw 800ms ease-in-out 550ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-deco .d-v { animation: lg-draw 400ms ease-out 1100ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-arch .ar-glow { animation: lg-flicker 1600ms linear both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-arch .ar-frame,
+  :root:not([data-motion="reduced"]) .is-play .lg-arch .ar-inner,
+  :root:not([data-motion="reduced"]) .is-play .lg-arch .ar-rose { animation: lg-fade 600ms ease both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-arch .ar-fox { animation: lg-fade 900ms ease 500ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-shapes .s-l { animation: lg-in-l 700ms cubic-bezier(.3, 1.4, .5, 1) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-shapes .s-r { animation: lg-in-r 700ms cubic-bezier(.3, 1.4, .5, 1) 90ms both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-shapes .s-face { animation: lg-in-b 750ms cubic-bezier(.3, 1.4, .5, 1) 180ms both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-halftone circle { animation: lg-pop 450ms cubic-bezier(.3, 1.7, .5, 1) calc(var(--i) * 60ms) both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-constellation .cn-l { animation: lg-draw 320ms ease-out calc(200ms + var(--i) * 120ms) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-constellation .cn-s { animation: lg-twinkle 900ms cubic-bezier(.3, 1.6, .5, 1) calc(var(--i) * 90ms) both; }
+
+  :root:not([data-motion="reduced"]) .is-play .lg-glitch .gl-main { animation: lg-glitch 900ms steps(1, end) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-glitch .gl-c { animation: lg-gc 900ms steps(1, end) both; }
+  :root:not([data-motion="reduced"]) .is-play .lg-glitch .gl-m { animation: lg-gm 900ms steps(1, end) both; }
+}
+
+@keyframes lg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lg-fill { from { fill-opacity: 0; } }
+@keyframes lg-fade { from { opacity: 0; } }
+@keyframes lg-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes lg-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes lg-fold { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+@keyframes lg-spin { from { opacity: 0; transform: scale(.2) rotate(-220deg); } }
+@keyframes lg-ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes lg-sheen { from { transform: skewX(-20deg) translateX(0); } to { transform: skewX(-20deg) translateX(175px); } }
+@keyframes lg-drop { 0% { opacity: 0; transform: translateY(-60px); } 60% { opacity: 1; transform: translateY(0) scale(1.1, .86); } 100% { transform: none; } }
+@keyframes lg-ears { from { transform: translateY(20px); } }
+@keyframes lg-tumble { from { opacity: 0; transform: translateY(-50px) rotate(-35deg); } }
+@keyframes lg-bounce { 0% { opacity: 0; transform: scale(.3) translateY(30px); } 100% { opacity: 1; transform: none; } }
+@keyframes lg-blink { 0%, 90%, 100% { transform: none; } 94% { transform: scaleY(.1); } }
+@keyframes lg-twitch { 0%, 86%, 100% { transform: none; } 89% { transform: rotate(14deg); } 92% { transform: rotate(-5deg); } 95% { transform: rotate(8deg); } }
+@keyframes lg-pixel { from { opacity: 0; } }
+@keyframes lg-sweep { from { opacity: 0; transform: rotate(-170deg) scale(.7); } }
+@keyframes lg-ink { from { opacity: 0; filter: blur(7px); transform: scale(1.06); } 60% { opacity: 1; } to { filter: blur(0); } }
+@keyframes lg-flip { from { opacity: 0; transform: perspective(500px) rotateY(95deg); } }
+@keyframes lg-wipe { from { transform: scaleX(0); } }
+@keyframes lg-flicker { 0% { opacity: 0; } 12% { opacity: .9; } 18% { opacity: .2; } 30% { opacity: 1; } 38% { opacity: .5; } 52% { opacity: 1; } 60% { opacity: .75; } 100% { opacity: 1; } }
+@keyframes lg-in-l { from { opacity: 0; transform: translate(-40px, -36px) rotate(-60deg); } }
+@keyframes lg-in-r { from { opacity: 0; transform: translate(40px, -36px) rotate(60deg); } }
+@keyframes lg-in-b { from { opacity: 0; transform: translateY(46px) rotate(30deg); } }
+@keyframes lg-twinkle { 0% { opacity: 0; transform: scale(0) rotate(-90deg); } 60% { opacity: 1; transform: scale(1.5) rotate(10deg); } 100% { transform: none; } }
+@keyframes lg-glitch {
+  0% { clip-path: inset(0 0 62% 0); transform: translateX(6px); }
+  12% { clip-path: inset(38% 0 22% 0); transform: translateX(-7px); }
+  24% { clip-path: inset(8% 0 70% 0); transform: translateX(4px); }
+  36% { clip-path: inset(66% 0 0 0); transform: translateX(-5px); }
+  48% { clip-path: inset(20% 0 40% 0); transform: translateX(3px); }
+  62% { clip-path: inset(0); transform: translateX(-2px); }
+  76% { clip-path: inset(50% 0 30% 0); transform: translateX(2px); }
+  88%, 100% { clip-path: inset(0); transform: none; }
+}
+@keyframes lg-gc { 0% { opacity: .9; transform: translate(-7px, 2px); } 18% { transform: translate(5px, -3px); } 34% { transform: translate(-4px, 0); } 52% { transform: translate(8px, 3px); } 70% { transform: translate(-2px, -1px); } 88%, 100% { opacity: .85; transform: translate(-2.5px, 0); } }
+@keyframes lg-gm { 0% { opacity: .9; transform: translate(7px, -2px); } 18% { transform: translate(-6px, 3px); } 34% { transform: translate(3px, 1px); } 52% { transform: translate(-8px, -2px); } 70% { transform: translate(2px, 1px); } 88%, 100% { opacity: .85; transform: translate(2.5px, 0); } }
+
+@media (forced-colors: active) { .logo-stage { forced-color-adjust: none; } }
+
+/* The small size previews stay still */
+.lt-small .lg, .lt-small .lg * { animation: none !important; }
