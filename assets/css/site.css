@@ -808,12 +808,118 @@ main:focus { outline: none; }
   transition: transform var(--dur-3) var(--ease-out);
 }
 .dev img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-/* Thin bezel, and the frame takes its height from the screen so a full comp
-   (1179 x 2556) shows edge to edge. Taller captures still crop from the top. */
-.dev--phone { padding: 1.8%; border-radius: 10.5% / 4.9%; }
-.dev--phone img { height: auto; aspect-ratio: 1179 / 2556; border-radius: 8.8% / 4.1%; }
-.dev--tablet { aspect-ratio: 4 / 3; padding: 2.4%; border-radius: 5.5% / 7.3%; }
-.dev--tablet img { border-radius: 3% / 4%; }
+/* Device frames: current iPhone Pro and iPad proportions drawn in CSS, so the real
+   screens stay sharp and follow the site themes. The rim is a margin on the glass and
+   the bezel is padding on the glass, so both scale with the device's own width.
+   Corner radii pair horizontal and vertical percentages by aspect ratio so corners
+   stay round at every size. build.py (DEVICES) mirrors these numbers for bleeds. */
+.iphone, .ipad {
+  --rim: linear-gradient(135deg, #74777d 0%, #2c2e32 20%, #5b5e64 46%, #232528 72%, #6d7076 100%);
+  --btn: linear-gradient(90deg, #2a2c30, #7a7d83 45%, #3a3c40);
+  display: grid;
+  background: var(--rim);
+  box-shadow: 0 28px 50px -18px rgb(0 0 0 / 0.6);
+  isolation: isolate;
+}
+.iphone:not(.dev), .ipad:not(.dev) { position: relative; }
+.dev.iphone, .dev.ipad { display: grid; padding: 0; overflow: visible; aspect-ratio: auto; background: var(--rim); box-shadow: 0 28px 50px -18px rgb(0 0 0 / 0.6); }
+.iphone__glass, .ipad__glass {
+  position: relative;
+  display: block;
+  min-width: 0;
+  background: #050505;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.iphone .iphone__glass img, .ipad .ipad__glass img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* iPhone: 0.85% rim, 1.9% bezel, Dynamic Island, side buttons */
+.iphone, .dev.iphone { border-radius: 15.6% / 7.4%; }
+.iphone__glass { margin: 0.85%; padding: 1.9%; border-radius: 15% / 7.07%; }
+.iphone .iphone__glass img { aspect-ratio: 1179 / 2556; border-radius: 13.6% / 6.27%; }
+.iphone__glass::after {
+  content: "";
+  position: absolute;
+  top: 2.1%;
+  left: 50%;
+  width: 30%;
+  aspect-ratio: 3.4;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #000;
+  z-index: 1;
+}
+.iphone::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.8%;
+  z-index: -1;
+  background:
+    var(--btn) left 0 top 17.5% / 2.2% 3.2% no-repeat,
+    var(--btn) left 0 top 25% / 2.2% 6% no-repeat,
+    var(--btn) left 0 top 33.5% / 2.2% 6% no-repeat,
+    var(--btn) right 0 top 26% / 2.2% 9.5% no-repeat,
+    var(--btn) right 0 top 61% / 2.2% 5% no-repeat;
+}
+
+/* iPad (13-inch, 4:3): thin even bezel and the front camera on the long edge */
+.ipad, .dev.ipad { border-radius: 4.6% / 6%; }
+.ipad__glass { margin: 0.3%; padding: 2.6%; border-radius: 4.3% / 5.66%; }
+.ipad .ipad__glass img { aspect-ratio: 4 / 3; border-radius: 1.8% / 2.4%; }
+.ipad__glass::after {
+  content: "";
+  position: absolute;
+  top: 1.71%;
+  left: 50%;
+  width: 0.55%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #33465a, #0a0d12 70%);
+}
+.ipad--port { border-radius: 6% / 4.59%; }
+.ipad--port .ipad__glass { margin: 0.4%; padding: 3.4%; border-radius: 5.65% / 4.31%; }
+.ipad.ipad--port .ipad__glass img { aspect-ratio: 3 / 4; border-radius: 2.38% / 1.79%; }
+.ipad--port .ipad__glass::after { top: 50%; left: 98.29%; width: 0.72%; }
+
+/* Web captures: a status bar band in the page's top color, clear of the island */
+.iphone.is-web .iphone__glass img { padding-top: 14.5%; background: var(--sb, #000); }
+
+/* Browser window for gallery figures */
+.browser {
+  position: relative;
+  display: grid;
+  border-radius: 10px;
+  background: #26211d;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.09), 0 28px 50px -18px rgb(0 0 0 / 0.6);
+}
+.browser__glass { position: relative; display: block; min-width: 0; margin-top: 4.2%; }
+.browser__glass::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 1.6%;
+  width: 4.5%;
+  aspect-ratio: 4 / 1;
+  margin-bottom: 1.54%;
+  background: radial-gradient(circle at 12% 50%, #ff6b5f 0 11%, transparent 12%), radial-gradient(circle at 50% 50%, #f5be4f 0 11%, transparent 12%), radial-gradient(circle at 88% 50%, #4cc26a 0 11%, transparent 12%);
+}
+.browser .browser__glass img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 11; object-fit: cover; object-position: top center; border-radius: 0 0 10px 10px; }
+
+/* Cropped captures bleed off the bottom of the figure, cut where the capture ends */
+.frame.frame--bleed { padding-bottom: 0; align-items: end; }
+.is-bleed { min-height: 0; }
+.iphone.is-bleed .iphone__glass img { aspect-ratio: auto; border-radius: 13.6% 13.6% 0 0 / var(--rv) var(--rv) 0 0; }
+.ipad.is-bleed .ipad__glass img { aspect-ratio: auto; border-radius: 1.8% 1.8% 0 0 / var(--rv) var(--rv) 0 0; }
+.ipad--port.is-bleed .ipad__glass img { aspect-ratio: auto; border-radius: 2.38% 2.38% 0 0 / var(--rv) var(--rv) 0 0; }
+
 .dev--browser { aspect-ratio: var(--ar, 16 / 10); padding-top: 4.2%; border-radius: 10px; background: #26211d; }
 .dev--browser::before {
   content: "";
@@ -1002,6 +1108,8 @@ main:focus { outline: none; }
   padding: clamp(1.25rem, 4vw, 3.5rem) clamp(1rem, 4vw, 3.5rem) 0;
 }
 .cs-cover img { margin-inline: auto; max-height: 38rem; object-fit: contain; object-position: bottom center; }
+/* Screens inside device frames fill their screen from the top instead */
+.cs-cover .dev img { max-height: none; margin: 0; object-fit: cover; object-position: top center; }
 .cs-cover .badges {
   position: absolute;
   top: var(--s-4); left: var(--s-4);
@@ -1167,7 +1275,10 @@ main:focus { outline: none; }
 .frame img { max-width: 100%; height: auto; max-height: 42rem; object-fit: contain; border-radius: 6px; }
 .frame--flush { padding: 0; }
 .frame--flush img { width: 100%; max-height: none; border-radius: 0; }
-.frame--phone img { max-height: 34rem; border-radius: 22px; }
+.frame--phone .iphone { width: min(100%, 15.5rem); }
+.frame--tablet .ipad { width: 100%; }
+.frame--tablet .ipad--port { width: min(100%, 24rem); }
+.frame--browser .browser { width: 100%; }
 .figure figcaption { color: var(--text-subtle); font-size: var(--fs-sm); line-height: 1.45; }
 .figure figcaption b { color: var(--text-muted); font-weight: 600; }
 .zoom-btn {
@@ -1176,6 +1287,8 @@ main:focus { outline: none; }
   z-index: 2;
 }
 .gallery { display: grid; gap: var(--s-4); grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); align-items: start; }
+/* Two portrait tablets and one landscape tablet at the same height */
+.gallery--tablets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.71fr); }
 .compare { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .tag-state {
   display: inline-block;
