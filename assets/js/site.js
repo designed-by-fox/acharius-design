@@ -256,6 +256,27 @@
   if (/[?&]review\b/.test(location.search)) root.classList.add("review");
 
   syncControls();
+  /* Scroll reveal: fire once per element. Elements entering in the same
+     batch get shrinking delays (0, 100, 160, 200ms) in reading order. */
+  (function () {
+    var items = document.querySelectorAll("[data-reveal]");
+    if (!items.length) return;
+    function show(el) { el.classList.add("is-in"); }
+    if (!("IntersectionObserver" in window)) { items.forEach(show); return; }
+    var steps = [0, 100, 160, 200];
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left); });
+      var calm = root.getAttribute("data-motion") === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      batch.forEach(function (e, i) {
+        if (!calm) e.target.style.setProperty("--reveal-delay", steps[Math.min(i, steps.length - 1)] + "ms");
+        show(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateReadout); else updateReadout();
   window.addEventListener("resize", updateReadout);
 })();

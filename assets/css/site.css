@@ -422,7 +422,8 @@ main:focus { outline: none; }
   max-width: 46rem;
 }
 .section-title { font-size: var(--fs-2xl); }
-.section-lede { color: var(--text-muted); font-size: var(--fs-lg); line-height: 1.5; }
+.section-lede { color: var(--text-muted); font-size: var(--fs-lg); line-height: 1.5; text-wrap: pretty; }
+.section-head--wide { max-width: 64rem; }
 .label {
   color: var(--accent);
   font-size: var(--fs-sm);
@@ -637,6 +638,24 @@ main:focus { outline: none; }
   :root.js:not([data-motion="reduced"]) .redline { animation: draw 900ms var(--ease-out) 700ms both; }
   :root.js:not([data-motion="reduced"]) .modes { animation: fade var(--dur-3) var(--ease-out) 420ms both; }
 }
+/* Scroll reveal for Selected work, matching the hero's fade and rise.
+   One entrance per card (the screens inside ride along), fired once.
+   Cards that arrive together get shrinking delays from site.js so the row
+   reads as a wave. Reduced motion keeps a short fade with no movement. */
+:root.js [data-reveal] {
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-out) var(--reveal-delay, 0ms), translate var(--dur-3) var(--ease-out) var(--reveal-delay, 0ms);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root.js:not([data-motion="reduced"]) [data-reveal]:not(.is-in) { translate: 0 var(--reveal-y, 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.js [data-reveal] { transition: opacity 400ms ease; }
+}
+:root.js[data-motion="reduced"] [data-reveal] { transition: opacity 400ms ease; }
+:root.js [data-reveal].is-in { opacity: 1; }
+@media print { :root.js [data-reveal] { opacity: 1; translate: none; } }
+
 @keyframes rise { from { opacity: 0; transform: translateY(0.45em); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes draw { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
